@@ -5,12 +5,13 @@
     </div>
     
     <nav class="nav-menu">
-      <div class="nav-item" @click="selectTask('filter')">
+      <!-- Обычная ссылка с router-link -->
+      <router-link to="/filter" class="nav-item" active-class="active">
         <span class="icon">🔍</span>
         <span>Фильтрация</span>
-      </div>
+      </router-link>
       
-      <!-- Выпадающий список -->
+      <!-- Выпадающий список с вложенными router-link -->
       <div class="dropdown">
         <div class="dropdown-header" @click="toggleDropdown">
           <span class="icon">📊</span>
@@ -18,19 +19,29 @@
           <span class="arrow">{{ isOpen ? '▲' : '▼' }}</span>
         </div>
         <div class="dropdown-menu" v-show="isOpen">
-          <div class="dropdown-item" @click="selectTask('calculator')">
+          <router-link 
+            to="/calculator" 
+            class="dropdown-item"
+            active-class="active"
+          >
             Калькулятор
-          </div>
-          <div class="dropdown-item" @click="selectTask('stats')">
+          </router-link>
+          <!-- Можно добавить дополнительные страницы расчетов -->
+          <router-link 
+            to="/stats" 
+            class="dropdown-item"
+            active-class="active"
+            v-if="false"
+          >
             Статистика
-          </div>
+          </router-link>
         </div>
       </div>
       
-      <div class="nav-item" @click="selectTask('pagination')">
+      <router-link to="/pagination" class="nav-item" active-class="active">
         <span class="icon">📄</span>
         <span>Пагинация</span>
-      </div>
+      </router-link>
     </nav>
   </aside>
 </template>
@@ -38,17 +49,10 @@
 <script setup>
 import { ref } from 'vue'
 
-const emit = defineEmits(['taskSelected'])
 const isOpen = ref(false)
 
 const toggleDropdown = () => {
   isOpen.value = !isOpen.value
-}
-
-const selectTask = (task) => {
-  emit('taskSelected', task)
-  // Закрываем дропдаун после выбора (опционально)
-  // isOpen.value = false
 }
 </script>
 
@@ -77,6 +81,7 @@ const selectTask = (task) => {
   padding: 20px 0;
 }
 
+/* Стили для router-link */
 .nav-item {
   padding: 15px 20px;
   display: flex;
@@ -85,11 +90,18 @@ const selectTask = (task) => {
   cursor: pointer;
   transition: all 0.3s ease;
   font-size: 1rem;
+  text-decoration: none;
+  color: white;
 }
 
 .nav-item:hover {
   background: rgba(255,255,255,0.1);
   padding-left: 25px;
+}
+
+.nav-item.active {
+  background: rgba(255,255,255,0.2);
+  border-left: 4px solid white;
 }
 
 .dropdown {
@@ -121,14 +133,24 @@ const selectTask = (task) => {
 
 .dropdown-item {
   padding: 12px 20px 12px 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   cursor: pointer;
   transition: all 0.3s ease;
   font-size: 0.9rem;
+  text-decoration: none;
+  color: white;
 }
 
 .dropdown-item:hover {
   background: rgba(255,255,255,0.1);
   padding-left: 55px;
+}
+
+.dropdown-item.active {
+  background: rgba(255,255,255,0.2);
+  border-left: 4px solid white;
 }
 
 .icon {
